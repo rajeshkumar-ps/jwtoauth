@@ -5,6 +5,7 @@ A Node.js project demonstrating JWT (JSON Web Token) encoding/decoding and HMAC 
 ## Overview
 
 This project contains utilities for:
+
 - **JWT Token Encoding/Decoding**: Convert JSON header and payload data to JWT format with Base64 URL-safe encoding
 - **HMAC Signature Generation**: Create cryptographic signatures using SHA-256 with HMAC
 - **Token Validation**: Decode and parse JWT tokens to extract claims
@@ -14,12 +15,14 @@ This project contains utilities for:
 ### Files
 
 1. **`jwtendec.js`** - Main JWT Encoding and Decoding Module
+
    - `b64(str)` - Converts string to URL-safe Base64 format
    - `encode(h, p)` - Encodes header and payload into JWT format
    - `decode(jwt)` - Decodes JWT token back to header and payload objects
    - Sample implementation with demo header and payload
 
 2. **`header_payload.js`** - JWT Operations (Same as jwtendec.js)
+
    - Identical JWT encoding/decoding functionality
    - Used for JWT token manipulation
 
@@ -33,12 +36,15 @@ This project contains utilities for:
 ### JWT Encoding/Decoding (`jwtendec.js`)
 
 #### Base64 URL-Safe Encoding
+
 The `b64()` function implements RFC 4648 URL-safe Base64 encoding:
+
 - Removes `=` padding characters
 - Replaces `+` with `-`
 - Replaces `/` with `_`
 
 #### Encoding Function
+
 ```javascript
 const header = {
   alg: "HS256",
@@ -52,6 +58,7 @@ const token = encode(header, payload);
 ```
 
 #### Decoding Function
+
 ```javascript
 const decoded = decode(token);
 // Returns: {
@@ -65,11 +72,13 @@ const decoded = decode(token);
 This module generates cryptographic signatures for data integrity:
 
 **Configuration:**
+
 - Algorithm: SHA-256
 - Secret Key: `MySecretKey`
 - Message Format: URL-encoded parameters (e.g., `amount=1000&currency=USD`)
 
 **Example:**
+
 ```bash
 $ node binary.js
 Signature: [hex-encoded-signature]
@@ -84,6 +93,7 @@ npm install
 ```
 
 ### Requirements
+
 - **Node.js** v6.0.0 or higher
 - No external npm dependencies required
   - `jwtendec.js` and `header_payload.js` use only built-in Node.js features
@@ -98,11 +108,13 @@ node jwtendec.js
 ```
 
 This will:
+
 1. Create a JWT token from the sample header and payload
 2. Log the encoded JWT token
 3. Decode the token and log the decoded header and payload
 
 Expected output:
+
 ```
 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIn0
 { header: { alg: 'HS256' }, payload: { sub: '1234567890', name: 'John Doe' } }
@@ -135,10 +147,12 @@ A standard JWT consists of three Base64-encoded parts separated by dots:
 In this implementation, we create the header and payload portions:
 
 - **Header**: Contains metadata about the token
+
   - `alg`: Algorithm used (HS256 = HMAC with SHA-256)
   - `typ`: Token type (usually "JWT")
 
 - **Payload**: Contains the claims (statements about the entity)
+
   - `sub`: Subject identifier
   - Custom claims can be added
 
@@ -147,12 +161,14 @@ In this implementation, we create the header and payload portions:
 ## How It Works
 
 ### Encoding Process
+
 1. Convert header object to JSON string
 2. Convert payload object to JSON string
 3. Apply URL-safe Base64 encoding to both
 4. Concatenate with a dot separator
 
 ### Decoding Process
+
 1. Split the JWT by the dot separator
 2. Decode each Base64 part from URL-safe format
 3. Parse the JSON strings back to objects
@@ -174,9 +190,10 @@ In this implementation, we create the header and payload portions:
 ## Deprecated Features
 
 ⚠️ **Note**: The code uses `new Buffer()` which is deprecated in newer Node.js versions. For production, replace with:
+
 ```javascript
-Buffer.from(str)
-Buffer.from(headerB64, "base64")
+Buffer.from(str);
+Buffer.from(headerB64, "base64");
 ```
 
 ## Future Enhancements
@@ -203,12 +220,15 @@ Buffer.from(headerB64, "base64")
 ## Related Concepts
 
 ### What is JWT?
+
 JWT (JSON Web Token) is a compact, URL-safe means of representing claims to be transferred between two parties. Commonly used for authentication and authorization in web applications.
 
 ### What is HMAC?
+
 HMAC (Hash-based Message Authentication Code) is a mechanism for calculating a message authentication code using a cryptographic hash function combined with a secret key.
 
 ### URL-Safe Base64
+
 Standard Base64 uses characters that have special meaning in URLs (`+`, `/`, `=`). URL-safe Base64 replaces these with URL-safe characters (`-`, `_`).
 
 ## License

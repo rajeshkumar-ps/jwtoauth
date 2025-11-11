@@ -1,0 +1,25 @@
+{
+  "name": "jwtoauth",
+  "version": "1.0.0",
+  "description": "JWT encoding/decoding and HMAC signature generation for OAuth authentication",
+  "type": "module",
+  "main": "sign.js",
+  "scripts": {
+    "start": "node sign.js",
+    "encode": "node jwtendec.js",
+    "binary": "node binary.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "jwt",
+    "oauth",
+    "authentication",
+    "hmac",
+    "base64"
+  ],
+  "author": "Rajesh Kumar",
+  "license": "MIT",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0"
+  }
+}

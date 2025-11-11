@@ -29,4 +29,14 @@ function decode(jwt) {
     payload: JSON.parse(payloadStr),
   };
 }
-console.log(decode(encode(header, payload)));
+
+// const getSignedToken = (payload, header, secret = "test") => {
+//   const encodedHeader = b64(utf8(JSON.stringify(header)));
+//   const encodedPayload = b64(utf8(JSON.stringify(payload)));
+//   const signature = base64(
+//     hmac(`${encodedHeader}.${encodedPayload}`, secret, sha256)
+//   );
+//   return `${encodedHeader}.${encodedPayload}.${signature}`;
+// };
+
+// console.log(getSignedToken(payload, header));
